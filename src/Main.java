@@ -13,6 +13,23 @@ import java.util.Scanner;
 public class Main {
     static Scanner sc = new Scanner(System.in);
     public static Library library = new Library();
+    public static int readMenuChoice(String prompt){
+        int choice;
+
+        while (true) {
+            System.out.println(prompt);
+            if (sc.hasNextInt()) {
+                choice = sc.nextInt();
+
+                    return choice;
+
+            } else {
+                System.out.println("Invalid Input! Enters Numbers Only.....");
+                sc.next();
+            }
+        }
+
+    }
 
     public static int readInt(String prompt) {
         int id;
@@ -81,7 +98,7 @@ while (true) {
         do {
             System.out.println("Enter Your Option");
             printMenu();
-            input = sc.nextInt();
+            input =readMenuChoice( "Enter Your Option");
             switch (input) {
                 case 0:
                     System.out.println("Goodbye");
@@ -121,13 +138,13 @@ while (true) {
 
             String itemTitle = readString("Enter the Item Title");
 
-            System.out.println("Choose the Item You want to add");
+
             System.out.println("1.Book\n2.Magazine\n3.DVD\n0.Back To Menu");
 
             LibraryItem item;
             boolean flag = true;
             do {
-                int choice = sc.nextInt();
+                int choice = readMenuChoice("Choose the Item You want to add");
                 switch (choice) {
                     case 1:
 
@@ -174,14 +191,14 @@ while (true) {
 
         String memberName = readString("Enter the Member Name");
 
-        System.out.println("Choose the Member You want to add");
+
         System.out.println("1.Student\n2.Teacher\n0.Back To Menu");
 
 
         boolean flag = true;
         Member member;
         do {
-            int choice = sc.nextInt();
+            int choice = readMenuChoice("Choose the Member You want to add");
             switch (choice) {
                 case 1:
 
@@ -227,7 +244,7 @@ while (true) {
     public static void returnItem() {
         int memberID = readInt("Enter The Member ID");
         int itemID = readInt("Enter The Item ID");
-        int daysLate = readInt("Enter the days Late");
+        int daysLate = readMenuChoice("Enter the days Late");
         library.returnItem(memberID, itemID, daysLate);
     }
 
